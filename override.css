@@ -1,0 +1,185 @@
+/*
+  Advanced Override CSS
+  - Built to align with existing theme variables found in bundled CSS.
+  - Uses a small token system so future palette changes cascade safely.
+  - Designed to be appended after all bundled styles.
+*/
+
+:root {
+  /* Core brand tokens (derived from existing theme variables) */
+  --brand-primary: var(--main-color, #F390F7);
+  --brand-secondary: var(--tab2, #7894FF);
+  --brand-gradient: var(--main_gradient-color, linear-gradient(90deg, #F390F7 0%, #7894FF 100%));
+  --brand-gradient-vertical: var(--main_gradient-color2, linear-gradient(180deg, #F390F7 0%, #7894FF 100%));
+
+  /* Neutral surfaces & text (aligned to existing tokens) */
+  --surface-1: var(--bg_color_L1, #EBF2FB);
+  --surface-2: var(--bg_color_L2, #FFFFFF);
+  --surface-3: var(--bg_color_L3, #F6F6F6);
+  --text-strong: var(--text_color_L1, #04060A);
+  --text-default: var(--text_color_L2, #70798B);
+  --text-muted: var(--text_color_L3, #BEC6D4);
+  --text-invert: var(--text_color_L4, #FFFFFF);
+
+  /* Functional tokens */
+  --border-subtle: var(--Dividing-line_color, #E1E1E1);
+  --success: var(--norm_green-color, #18B660);
+  --danger: var(--norm_red-color, #FB5B5B);
+  --warning: var(--norm_secondary-color, #FEAA57);
+
+  /* Elevation and motion */
+  --shadow-soft: 0 0.12rem 0.32rem rgba(0, 0, 0, 0.08);
+  --shadow-strong: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.16);
+  --radius-sm: 0.12rem;
+  --radius-md: 0.2rem;
+  --radius-lg: 0.32rem;
+  --transition-base: 180ms ease;
+
+  /* Accessibility focus ring */
+  --focus-ring: 0 0 0 0.08rem color-mix(in srgb, var(--brand-primary) 35%, transparent);
+}
+
+/* Typography smoothing + base color alignment */
+body {
+  color: var(--text-strong);
+  background: var(--surface-1);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Advanced algorithmic button treatment */
+button,
+.van-button,
+.cg-default.van-button {
+  border-radius: var(--radius-lg);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), opacity var(--transition-base);
+}
+
+button:hover,
+.van-button:hover,
+.cg-default.van-button:hover {
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-0.02rem);
+}
+
+button:active,
+.van-button:active,
+.cg-default.van-button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Primary button gradient alignment */
+.van-button--primary,
+button.primary,
+.btn-primary {
+  background: var(--brand-gradient);
+  border-color: var(--brand-primary);
+  color: var(--text-invert);
+}
+
+/* Subtle card surface alignment */
+.card,
+.van-cell,
+.van-dialog,
+.van-popup {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Inputs and fields: reduce visual mismatch across pages */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+textarea,
+.van-field__control {
+  background: var(--surface-2);
+  color: var(--text-strong);
+  border: 0.01333rem solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+input:focus,
+textarea:focus,
+.van-field__control:focus {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+/* Tabs and navs: make active state consistent */
+.van-tab--active,
+.tab.active,
+.tabs .active {
+  color: var(--text-invert);
+  background: var(--brand-gradient-vertical);
+  border-radius: var(--radius-sm);
+}
+
+/* Icons & badges: normalize color with brand */
+.svg-icon,
+.van-icon,
+.badge,
+.tag {
+  color: var(--brand-primary);
+}
+
+/* Gradients in headers and sections */
+.navbar.main .navbar-fixed,
+.header-gradient,
+.section-gradient {
+  background: var(--brand-gradient) !important;
+  color: var(--text-invert);
+}
+
+/* Ensure gradients remain readable */
+.header-gradient *,
+.section-gradient *,
+.navbar.main .navbar-fixed * {
+  color: var(--text-invert);
+}
+
+/* Section spacing algorithm for mobile screens */
+.section,
+.container,
+.content-block {
+  padding-inline: clamp(0.32rem, 2vw, 0.6rem);
+}
+
+/* Dark mode compatibility (auto) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-1: #141722;
+    --surface-2: #1b1f2e;
+    --surface-3: #22283a;
+    --text-strong: #f5f6fa;
+    --text-default: #b8bfd3;
+    --text-muted: #8f97ad;
+    --border-subtle: #2b3146;
+    --shadow-soft: 0 0.12rem 0.32rem rgba(0, 0, 0, 0.35);
+  }
+
+  body {
+    background: var(--surface-1);
+    color: var(--text-strong);
+  }
+
+  .card,
+  .van-cell,
+  .van-dialog,
+  .van-popup {
+    background: var(--surface-2);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
